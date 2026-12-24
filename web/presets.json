@@ -1,4 +1,5 @@
 {
+  "compareYears": 40,
   "pairs": [
     {"ids":["v108963","v109592"],"names":["Avocados","Grapefruits"],"art":["avocado","grapefruit"],"kind":"Fresh fruit","choices":[1988,2003,2012,2019]},
     {"ids":["v108598","v108562"],"names":["2% milk","3.25% milk"],"art":["blue","red"],"kind":"Milk","choices":[1969,1976,1987,1993]},

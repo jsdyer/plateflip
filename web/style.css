@@ -8,7 +8,8 @@ header{background:#0b4539;color:#fffbe8}
 header:before{content:'';display:block;height:14px;background:conic-gradient(#ffd454 25%,#0b4539 0 50%,#ffd454 0 75%,#0b4539 0) 0 0/28px 28px}
 header a{color:inherit}header nav{font-size:15px;padding:13px 0}
 header nav a:first-child{text-decoration:none;font-weight:800}
-.mast{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:34px;padding:4px 0 24px}
+.mast{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 34px;padding:4px 0 18px}
+.mast nav{grid-column:1/-1;grid-row:1}
 .mast p{margin:0;max-width:440px;font-size:19px;line-height:1.25;font-weight:650}
 .mast [data-coolcode-commitments]{font-size:16px;color:#e3ebce;font-weight:450;margin-top:5px}
 h1,h2,em{font-family:Georgia,'Times New Roman',serif;font-weight:900;margin:0;line-height:1.06}
@@ -46,7 +47,7 @@ em{font-size:30px}
 #tip{max-width:650px;text-align:center;margin:22px auto 0;font-size:16px}
 #feedback{margin-top:20px;border-top:1px dashed var(--ink);padding-top:14px}
 #message{font-weight:800;font-size:20px;margin:0}
-#change{margin:6px 0 12px}#take{background:#fff0b9}
+#take{background:#fff0b9}
 #pick p,#graph p,#evidence,footer{font-size:15px}
 #pick p{margin:9px 0}
 #found,#notice{color:#76521a;font-weight:650}
@@ -77,12 +78,11 @@ th,td{padding:6px;text-align:left;border-bottom:1px solid var(--line)}td button{
 #loading{font-weight:bold;text-align:center}
 footer{padding:12px 10px 34px}footer nav{gap:10px 22px}footer p{max-width:760px}
 @media(max-width:670px){
- .mast{display:block;padding:0 0 14px}.mast p{font-size:16px;margin-top:6px}.mast [data-coolcode-commitments]{font-size:14px}
- .tabs{gap:7px}.tabs button{padding:10px 12px;font-size:16px}header nav{padding:10px 0;font-size:14px}
- #round{max-width:63%}strong,#score{font-size:12px}#score{padding:5px}#quiz{padding-top:12px}
- #plates{grid-template-columns:1fr 28px 1fr;margin:15px auto}em{font-size:24px}
- #choices{grid-template-columns:1fr 1fr;gap:12px}#choices button{min-height:44px;font-size:20px}
- #tip{font-size:14px}#prompt{margin-top:12px}
+ .mast p{font-size:16px}.mast [data-coolcode-commitments]{font-size:14px}
+ strong,#score{font-size:12px}#score{padding:5px}#quiz{padding-top:12px}
+ #plates{grid-template-columns:1fr 28px 1fr}em{font-size:24px}
+ #choices button{min-height:44px}
+ #tip{font-size:14px}
  .grid{grid-template-columns:1fr;gap:9px}
  #scale{max-width:69%}#year{font-size:17px;padding:4px}
  #legend{font-size:14px}#graph{padding-inline:11px}
@@ -90,4 +90,91 @@ footer{padding:12px 10px 34px}footer nav{gap:10px 22px}footer p{max-width:760px}
 }
 @media print{header,body{background:white;color:black}h1,.mast p,.mast small{color:black}.tabs,.controls,.chips,.slider,.skip,header nav,footer nav,#choices,button{display:none}#graph{break-inside:avoid}#table button{display:block}#table tr{break-inside:avoid}}
 
-.suggest{margin-top:17px}.suggest summary{font-size:16px}#jump{background:#ffe386}#again{margin:0 0 16px}#cursor:focus{outline:2px solid var(--green)}
+.suggest summary{font-size:16px}#jump{background:#ffe386}#again{margin:0 0 16px}#cursor:focus{outline:2px solid var(--green)}
+
+/* The diner menu shares the quiz illustrations and two plate colours. */
+#swap-game:not([hidden]){display:block;margin:12px auto 0;background:transparent;color:var(--green);border:0;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#swap-game:hover:enabled{background:#ffedb2}
+#plates button{font-size:inherit;font-weight:800;border:2px solid var(--ink);background:var(--gold);box-shadow:0 4px var(--ink);padding:12px 4px;line-height:1.16}
+#plates button:hover:enabled{background:#ffeb84}
+#plates button:disabled{box-shadow:none}
+#plates button.correct{background:var(--green);color:white}
+#plates button.wrong{background:#ffe2d8;color:var(--red);border-color:var(--red)}
+#change{max-width:600px;margin:10px auto 16px}
+#change caption{font-size:14px;text-align:left;font-weight:650}
+#change td,#change th{text-align:center}
+#change td{font-variant-numeric:tabular-nums}
+#change .ahead{background:#ffeb97;font-weight:800}
+#change td:nth-child(2){color:var(--green)}
+#change td:nth-child(3){color:var(--red)}
+#flip,#compare-range{background:#ffedb2}
+#flip:hover,#compare-range:hover,#take:hover{background:#ffe078}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#snapshot{padding-top:18px}
+#snapshot .dates span{margin-top:22px;font-weight:800;color:var(--green)}
+#snapshot .dates select{border:2px solid var(--ink);font-weight:800;background:#ffea8d;font-size:18px}
+#menu{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#menu button{display:flex;align-items:center;gap:6px;font-size:14px;flex:1 0 122px;justify-content:center;padding:6px 7px;line-height:1.2;background:#fffef8}
+#menu img{width:32px;flex:none}
+#menu button:hover{background:#ffedb2}
+#menu button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--ink)}
+#snapshot p,#records{font-size:15px}
+#snapshot p:empty{display:none}
+#basis{border-top:1px dashed #a09a7d;padding-top:12px;margin:12px 0}
+#portions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin:0 0 18px}
+#portions article{--plate:var(--green);border:1px solid var(--line);border-top:5px solid var(--plate);border-radius:14px;padding:15px;background:#fffef8;box-shadow:0 3px #dfd9bf}
+#portions article:nth-child(2){--plate:var(--red)}
+#portions .line{gap:8px;margin-bottom:14px}
+#portions img{width:54px}
+#portions h3{color:var(--plate);font-size:20px;line-height:1.1;margin:0;flex:1 1 108px;overflow-wrap:anywhere;text-wrap:balance}
+.difference{background:#ffedac;padding:4px 8px;border-radius:6px;font-size:16px;margin-left:auto}
+.relative{font-size:15px;color:var(--plate);font-weight:800;text-align:center;border-top:1px dashed var(--line);padding-top:8px;margin-top:12px;text-wrap:balance}
+.mark{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;justify-content:space-between;margin:8px 0}
+.mark>span:first-child{font-weight:650;flex:0 0 4.5ch}
+.mark b{text-align:right}.mark .track+b{flex:0 0 8ch}
+.track{height:16px;background:#efebd7;border-radius:4px;flex:1;min-width:16px}
+.track span{height:100%;display:block;background:var(--plate);border-radius:4px}
+@media(prefers-reduced-motion:no-preference){
+ #portions img{animation:place-plate .24s ease-out}
+ @keyframes place-plate{from{transform:translateY(-5px) rotate(-14deg)}to{transform:none}}
+}
+#snapshot details{margin-top:18px}
+#caution{background:#fff0be;border-left:4px solid #af681d;padding:10px}
+.suggest{padding:0;border:none;margin:10px 0 14px}
+.suggest summary{background:#ffedb2;border:1px solid #c39c45;border-radius:9px;padding:10px 14px}
+@media(max-width:670px){
+ .mast{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 8px;justify-content:space-between;padding:6px 0 10px}
+ .mast>div{grid-column:1/-1;min-width:0}
+ .mast h1{font-size:clamp(40px,12vw,54px)}
+ .mast nav{grid-column:auto;grid-row:auto;padding:0;display:grid;gap:4px;justify-items:end;font-size:13px;white-space:nowrap}
+ .mast p,.mast [data-coolcode-commitments]{margin-top:3px}
+ .tabs{gap:4px;flex-wrap:nowrap}
+ .tabs button{font-size:clamp(14px,3.95vw,16px);padding:6px;line-height:1.15;flex:auto}
+ #quiz>.line{padding-bottom:7px}
+ #round{max-width:66%}
+ #prompt{font-size:clamp(23px,6.9vw,30px);margin-top:9px}
+ #plates{margin:9px auto 12px;font-size:16px}
+ #plates img{width:clamp(70px,21vw,102px);margin-bottom:6px}
+ #choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #choices button{padding:5px 2px;font-size:clamp(17px,4.7vw,21px)}
+ #tip{margin-top:17px}
+ #snapshot{padding-top:12px}
+ #snapshot .line{gap:6px}
+ #menu{gap:5px;margin:10px 0}
+ #menu button{flex:1 0 45%;padding:4px;font-size:13px;gap:4px}
+ #menu img{width:27px}
+ #portions article{padding:10px}
+ #portions img{width:41px}
+ #portions h3{font-size:17px;flex-basis:96px}
+ .difference{font-size:14px;padding:4px}
+ .mark{font-size:15px;gap:7px;margin:6px 0}
+ .track{height:13px}
+ .actions{gap:7px}
+ .actions button{flex:auto;padding-inline:8px;font-size:15px}
+}
+@media print{
+ #menu,#snapshot .actions,#swap-game:not([hidden]){display:none}
+ #plates button{display:block;background:white;box-shadow:none}
+ #portions article{break-inside:avoid}
+ .track span,.ahead{print-color-adjust:exact}
+}

@@ -13,25 +13,44 @@
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to the tool</a>
 <header><div class="wrap">
+<div class="mast">
+<h1>{{TITLE}}</h1>
 <nav class="line"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#method">Sources &amp; method ↓</a></nav>
-<div class="mast"><h1>{{TITLE}}</h1><div><p>When did one food overtake another in Canada’s food supply?</p>{{COMMITMENTS}}</div></div>
-<div class="tabs"><button id="play" aria-pressed="true">Play the quiz</button><button id="explore" aria-pressed="false">Food explorer</button></div>
+<div><p>Canada’s food supply, 1960–2025</p>{{COMMITMENTS}}</div></div>
+<div class="tabs" role="group" aria-label="Choose a view"><button id="play" aria-pressed="true">Quiz</button><button id="compare" aria-pressed="false">Then &amp; now</button><button id="explore" aria-pressed="false">Food explorer</button></div>
 </div></header>
 <main id="main" class="wrap">
 <p id="loading" role="status">Opening the Canadian food table…</p>
 <noscript>Turn on JavaScript for the quiz and charts. The original data and an example are linked below.</noscript>
 <section id="quiz" hidden aria-labelledby="prompt">
 <div class="line"><strong id="round"></strong><span id="score"></span></div>
-<h2 id="prompt" tabindex="-1"></h2>
+<h2 id="prompt" tabindex="-1" aria-describedby="tip"></h2>
 <div id="plates"></div>
 <div id="choices"></div>
 <div id="feedback" hidden><div class="line"><p id="message" role="status"></p><button id="next" class="primary">Next pair →</button></div>
-<p id="change"></p><button id="take">Explore this pair ↓</button></div>
-<p id="tip">Choose a year. Each pair compares the same unit per person, before losses. The answer starts an unbroken lead through 2025.</p>
+<div id="change"></div><div class="actions"><button id="flip">Compare both years</button><button id="take">Explore this pair ↓</button></div></div>
+<p id="tip"></p>
+<button id="swap-game" hidden></button>
+</section>
+<section id="snapshot" hidden aria-labelledby="duration">
+<div class="line">
+<h2 id="duration" tabindex="-1"></h2>
+<div class="dates"><label>From<select id="then"></select></label><span aria-hidden="true">→</span><label>To<select id="now"></select></label></div>
+</div>
+<div id="menu" role="group" aria-label="Try another pair with these years"></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="basis"></p>
+<div id="portions"></div>
+<p id="caution"></p>
+</div>
+<div class="actions"><button id="draw" class="primary">See annual chart ↓</button><button id="other">Choose other foods</button><button id="share">Copy link</button></div>
+<p id="shared" role="status"></p>
+<details><summary>Source records for these years</summary><div id="records"></div></details>
 </section>
 <section id="pick" hidden aria-labelledby="pick-title">
 <div class="line"><h2 id="pick-title">Canada’s food supply</h2><div class="line"><button id="reset">Reset</button><button id="jump">See chart ↓</button></div></div>
 <p id="coverage"></p>
+<details class="suggest"><summary id="quick-picks">Quick picks</summary><div id="examples" class="chips"></div></details>
 <div class="grid"><label>Measure<select id="mode"><option value="0">Food available</option><option value="1">After losses · experimental</option></select></label>
 <label>Search foods or vector IDs<input type="search" placeholder="Try apples, frozen, cheese…" id="query"></label></div>
 <p id="found" role="status"></p>
@@ -41,8 +60,7 @@
 </div>
 <p id="hint">The second list uses the same measure and unit. Check weight types, population and product definitions before comparing.</p>
 <div class="line controls"><div class="dates"><label>From<select id="start"></select></label><label>To<select id="end"></select></label></div>
-<div class="line"><button id="copy">Copy link</button><button id="csv">Save CSV</button></div></div>
-<details class="suggest"><summary>Six examples to try</summary><div id="examples" class="chips"></div></details>
+<div class="line"><button id="compare-range">Compare these years</button><button id="copy">Copy link</button><button id="csv">Save CSV</button></div></div>
 <p id="notice" role="status"></p>
 </section>
 <section id="graph" hidden aria-label="Annual food availability">
@@ -60,7 +78,9 @@
 <p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210005401">Statistics Canada · Food available in Canada · 32-10-0054-01</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip">Original ZIP</a> · <a href="./food.json">Reviewed data</a></p>
 <p>Released May 28, 2026. Checked December 23, 2026. The table covers 1960–2025. Supply per person measures food available for use. It does not establish what a person ate. The usual measure is retail weight unless specified. Loss-adjusted estimates are experimental and account for losses in stores, kitchens and on plates.</p>
 <p>For example, the 2025 fresh blueberry series <b>v108999</b> reports 1.97 kg per person in record 34,720. The CSV header counts as record 1. If the download changes, use the year and vector ID to match rows. The <a href="./food.json">saved edition</a> retains the original record numbers, values and flags.</p>
-<p>The quiz compares unadjusted figures. It finds the final year when the first item was tied or behind and advances one year. The chart uses all reported numbers in the date range, including three flagged negative estimates in 1984. Lines break at gaps. Peak labels use the first year of a tie. A blank year can be unavailable, suppressed, too unreliable, rounded to zero or outside that series.</p>
+<p>Both quizzes use unadjusted figures. Guess the year finds the final year when the first item was tied or behind and advances one year. Pick a plate draws a year with two different reported amounts from each pair’s complete history. Choose the larger supply per person. Replaying draws fresh years.</p>
+<p>The chart uses all reported numbers in the date range, including three flagged negative estimates in 1984. Lines break at gaps. Peak labels use the first year of a tie. A blank year can be unavailable, suppressed, too unreliable, rounded to zero or outside that series.</p>
+<p>Then &amp; now subtracts the earlier year from the later one, using the reported values per person. Both cards use the same scale from zero to the largest displayed amount. Missing or negative estimates keep their source labels and have no bar or change calculation. For unflagged amounts with a positive starting value, relative changes use the earlier year as the base. Figures are rounded to whole percentages or, when supply at least doubled, multiples to one decimal place. Small starting amounts can make changes look large.</p>
 <p>Adapted from Statistics Canada, 2026. This independent tool does not imply endorsement by Statistics Canada. <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.</p>
 </details>
 </main>

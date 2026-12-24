@@ -23,6 +23,17 @@ export function gamePair(config,series,end) {
     ||config.choices.some(x=>x<start||x>end))throw Error('Check quiz years');
   return {...config,start,answer};
 }
+// gamePair has already checked common units and an uninterrupted, unflagged history.
+export function drawPlate(pair,series,end,previous,random=Math.random){
+  const options=years(pair.start,end).flatMap(year=>{
+    const [left,right]=pair.ids.map(k=>observation(series[k],year));
+    if(left.value===right.value||left.value===null||right.value===null||left.note||right.note)return [];
+    return [{year,winner:left.value>right.value?0:1}];
+  });
+  const pool=options.length>1?options.filter(p=>p.year!==previous):options;
+  if(!pool.length)throw Error('No distinct quiz values');
+  return pool[Math.floor(random()*pool.length)];
+}
 export function matching(all,query,mode,unit) {
   const words=query.trim().toLowerCase().split(/\s+/);
   return Object.keys(all).filter(k=>{
@@ -44,6 +55,24 @@ export function select(data,hash,defaultIds) {
   const start=range('start',source.start,source.end-1,source.start);
   const end=range('end',start+1,source.end,source.end);
   return {a,b:other?b:'',start,end,year:range('year',start,end,end)};
+}
+// Compare exact endpoints. An absent year must never slide to a nearby figure.
+export function endpoints(series,{a,b,start,end}) {
+  const foods=[a,b].filter(Boolean).map(id=>{
+    const item=series[id];
+    const rows=[start,end].map(year=>{
+      const row=observation(item,year);
+      return {...row,year,plot:row.value!==null&&row.value>=0};
+    });
+    // Subtract whole hundredths so a true zero change always reads as zero.
+    const delta=rows.every(row=>row.plot)
+      ?(Math.round(rows[1].value*100)-Math.round(rows[0].value*100))/100:null;
+    const ratio=delta!==null&&rows[0].value>0&&rows.every(row=>!row.note)
+      ?rows[1].value/rows[0].value:null;
+    return {id,item,rows,delta,ratio};
+  });
+  const max=Math.max(0,...foods.flatMap(food=>food.rows.filter(row=>row.plot).map(row=>row.value)));
+  return {foods,max};
 }
 export function trend(item,start,end) {
   const values=years(start,end).map(year=>({year,...observation(item,year)})).filter(p=>p.value!==null);

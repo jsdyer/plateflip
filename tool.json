@@ -1,7 +1,7 @@
 {
   "id": "plateflip",
   "title": "Plate Flip",
-  "description": "Guess when one food overtook another in Canada. Compare annual food availability per person from 1960 to 2025, explore missing years and download the figures.",
+  "description": "When did avocados overtake grapefruit in Canada? Play two food quizzes, compare supply per person in any two years from 1960 to 2025 and save the figures.",
   "category": "explorers",
   "tags": [
     "Statistics Canada",
@@ -12,6 +12,8 @@
     "dairy",
     "meat",
     "quiz",
+    "then and now",
+    "food history game",
     "per capita",
     "food loss"
   ],

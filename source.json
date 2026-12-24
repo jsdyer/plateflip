@@ -1,0 +1,11 @@
+{
+  "title":"Food available in Canada",
+  "id":"32-10-0054-01",
+  "released":"2026-05-28",
+  "checked":"2026-12-23",
+  "page":"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210005401",
+  "url":"https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip",
+  "sha256":"eb6c1703529c6e47854b5df1ef3fa84d9a006841af1adde86848f2bdcade29a4",
+  "start":1960,"end":2025,"rows":35143,"series":576,"labels":380,
+  "status":{"":34060,"..":698,"x":185,"F":163,"0s":37}
+}

@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, root=ROOT):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,7 +93,17 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    datasets = []
+    if slug == 'plateflip':
+        records = json.loads((root / "web/food.json").read_text())
+        src = records["source"]
+        datasets = [{"@type": "Dataset", "@id": src["page"] + "#dataset",
+                     "name": src['title'], "url": src['page'], "identifier": src['id'],
+                     "description": tool['data_info']['detail'], "datePublished": src["released"],
+                     "creator": {"@type": "Organization", "name": "Statistics Canada"},
+                     "temporalCoverage": f"{src['start']}/{src['end']}", "spatialCoverage": "Canada",
+                     "distribution": {"@type": "DataDownload", "contentUrl": src["url"], "encodingFormat": "application/zip"}}]
+    return add_search_metadata(page, tool, category="EducationalApplication", datasets=datasets)
 
 
 def build(root=ROOT):
@@ -115,7 +125,7 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        index.write_text(render_page(page, tool, "./", root), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():
@@ -126,7 +136,7 @@ def build(root=ROOT):
                 raise ValueError("Common-use HTML must not be a symlink")
             preset = dict(tool, title=entry["title"], description=entry["description"],
                           url=f'{tool["url"]}{entry["slug"]}/')
-            body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
+            body = render_page(definition.read_text(encoding="utf-8"), preset, "../", root)
             (directory / "index.html").write_text(body, encoding="utf-8")
         if is_coolcode(tool):
             finish_navigation(stage)

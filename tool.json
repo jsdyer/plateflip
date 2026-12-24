@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "plateflip",
+  "title": "Plate Flip",
+  "description": "Guess when one food overtook another in Canada. Compare annual food availability per person from 1960 to 2025, explore missing years and download the figures.",
+  "category": "explorers",
+  "tags": [
+    "Statistics Canada",
+    "food supply",
+    "food availability",
+    "grocery history",
+    "fruit",
+    "dairy",
+    "meat",
+    "quiz",
+    "per capita",
+    "food loss"
+  ],
+  "icon": "shopping-basket",
+  "url": "/plateflip/",
+  "source": "https://github.com/jsdyer/plateflip",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada table 32-10-0054-01 covers annual food availability per person. This 1960–2025 edition includes experimental estimates adjusted for losses."
   }
 }

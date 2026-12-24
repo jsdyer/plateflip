@@ -1,0 +1,17 @@
+{
+  "pairs": [
+    {"ids":["v108963","v109592"],"names":["Avocados","Grapefruits"],"art":["avocado","grapefruit"],"kind":"Fresh fruit","choices":[1988,2003,2012,2019]},
+    {"ids":["v108598","v108562"],"names":["2% milk","3.25% milk"],"art":["blue","red"],"kind":"Milk","choices":[1969,1976,1987,1993]},
+    {"ids":["v108975","v108951"],"names":["Bananas","Apples"],"art":["banana","apple"],"kind":"Fresh fruit","choices":[1986,1991,1995,2002]},
+    {"ids":["v20808613","v20808617"],"names":["Chicken","Beef"],"art":["chicken","beef"],"kind":"Boneless weight","choices":[1988,1999,2005,2009]},
+    {"ids":["v108718","v108454"],"names":["Specialty cheese","Cheddar"],"art":["specialty","cheddar"],"kind":"Cheese","choices":[1974,1982,1998,2006]}
+  ],
+  "examples":[
+   ["Berries","v108999","v109397",2025],
+   ["Yogurt & ice cream","v108694","v108526",2008],
+   ["Avocados & grapefruit","v108963","v109592",2012],
+   ["Apples after losses","v41356547","v41356568",2025],
+   ["The 1984 puzzle","v110302","",1984],
+   ["Missing rice data","v108264","",2025]
+  ]
+}
